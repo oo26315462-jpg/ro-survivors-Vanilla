@@ -6,17 +6,33 @@ import { join } from "node:path";
 import { createWorldBoss } from "../server/world-boss.mjs";
 import { createPartyServer } from "../server/party-server.mjs";
 import {
-  WORLD_BOSS_MIN_POOL, WORLD_BOSS_POOL_SCALE, WORLD_BOSS_RUN_SECS, WORLD_BOSS_PACE, WORLD_BOSS_FEED_KEEP, WORLD_BOSS_FEED_SHOWN, worldBossWindow, BOSSES, BOSS_MODES, worldBossLastHitItem,
+  WORLD_BOSS_MIN_POOL, WORLD_BOSS_POOL_SCALE, WORLD_BOSS_RUN_SECS, WORLD_BOSS_PACE, WORLD_BOSS_FEED_KEEP, WORLD_BOSS_FEED_SHOWN, WORLD_BOSS_LOOT_TIER, WORLD_BOSS_LOOT_LEVEL, WORLD_BOSS_RELIC_QUALITY, worldBossWindow, BOSSES, BOSS_MODES, MAYA_CARD, MAYA_WORLD_LOOT, mayaWorldGear, worldBossLastHitItem,
   worldBossPhase, worldBossPoints, worldBossPointsPerSecond, worldBossPointLimit, nextWorldBossPool, validWorldBossRequest,
 } from "../ro-survivors-frontend-2026-12-02/standalone-world-boss-protocol.js";
 import {
+  MAYA_WORLD_LOOT_TIER, MAYA_WORLD_LOOT_LEVEL, MAYA_RELIC_QUALITY, mayaWorldGear as antHellWorldGear, mayaBurrowItem,
+} from "../ro-survivors-frontend-2026-12-02/standalone-ant-hell.js";
+import {
   askWorldBoss, createWorldBossRun, worldBossPlayerId, worldBossPanelHtml, armWorldBossRun, disarmWorldBossRun, claimWorldBossRun,
-  worldBossFeedReader, worldBossFeedText, worldBossResultHtml, saveWorldBossRewards, worldBossPrizesHtml,
+  worldBossFeedReader, worldBossFeedText, worldBossResultHtml, saveMayaRewards, mayaPrizesHtml, saveWorldBossRewards, worldBossPrizesHtml,
 } from "../ro-survivors-frontend-2026-12-02/standalone-world-boss.js";
 
 // 2026-12-11 12:00 Taiwan time is 04:00 UTC.
 const NOON = Date.UTC(2026, 11, 11, 4);
 const PID = "player-aaaaaaaaaaaa", OTHER = "player-bbbbbbbbbbbb", KEY = `anon:${PID}`;
+test("the published game bundle can resolve its Maya compatibility exports", () => {
+  assert.equal(MAYA_CARD, BOSSES.maya.card);
+  assert.deepEqual(MAYA_WORLD_LOOT, BOSSES.maya.gear);
+  assert.equal(antHellWorldGear, mayaWorldGear);
+  assert.equal(mayaWorldGear(() => 0), 2234);
+  assert.equal(mayaBurrowItem(1, () => 0), 2234);
+  assert.equal(mayaBurrowItem(0, () => 0), null);
+  assert.equal(MAYA_WORLD_LOOT_TIER, WORLD_BOSS_LOOT_TIER);
+  assert.equal(MAYA_WORLD_LOOT_LEVEL, WORLD_BOSS_LOOT_LEVEL);
+  assert.equal(MAYA_RELIC_QUALITY, WORLD_BOSS_RELIC_QUALITY);
+  assert.equal(mayaPrizesHtml, worldBossPrizesHtml);
+  assert.equal(saveMayaRewards, saveWorldBossRewards);
+});
 // A report as the service sees it, after the HTTP layer resolved the player key.
 const report = (id, run, seq, points, name = "測試") => ({ key: `anon:${id}`, name, job: "knight", run, seq, points });
 const ask = (id, run, seq, points, name = "測試") => ({ kind: "anon", id, name, job: "knight", boss: BOSS_MODES.dungeon.boss, run, seq, points });
