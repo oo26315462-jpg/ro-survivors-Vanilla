@@ -188,7 +188,9 @@ export function createRegistry(modules, report = console.error) {
         waves[wave] = { ...waves[wave], pool: [...waves[wave].pool, monster] };
       }
       if (!bosses.length) return { ...stage, waves };
-      const merged = [...(stage.bosses ?? []), ...bosses.map(({ t, id }) => ({ t, id }))].sort((a, b) => a.t - b.t);
+      const replaced = new Set(bosses.map(boss => boss.replace));
+      const kept = (stage.bosses ?? []).filter(boss => !replaced.has(boss.id));
+      const merged = [...kept, ...bosses.map(({ t, id }) => ({ t, id }))].sort((a, b) => a.t - b.t);
       return { ...stage, waves, bosses: merged };
     },
     mount(name, data) {
