@@ -1,0 +1,19 @@
+{
+ "sprites": {
+  "thanatos": "sprites/thanatos.json"
+ },
+ "cards": {
+  "4399": {
+   "name": "Thanatos Card",
+   "image": "cards/4399.png",
+   "description": [
+    "Damage +20%",
+    "Armor -30, Flee -6%",
+    "_______________________",
+    "Type: Card",
+    "Compound on: Weapon",
+    "Weight: 1"
+   ]
+  }
+ }
+}
