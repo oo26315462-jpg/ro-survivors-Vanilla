@@ -15,5 +15,11 @@
     "Weight: 1"
    ]
   }
+ },
+ "bgm": {
+  "thana_boss": "bgm/thana_boss.mp3"
+ },
+ "maps": {
+  "thana_boss": "maps/thana_boss/map.json"
  }
 }
