@@ -2,7 +2,13 @@
 // remains available to the save loader for runs started before this change.
 // Design: docs/world-boss-design.md.
 
-import { BOSS_MODES, BOSSES, WORLD_BOSS_RUN_SECS } from "./standalone-world-boss-protocol.js";
+import {
+  BOSS_MODES, BOSSES, WORLD_BOSS_RUN_SECS, WORLD_BOSS_LOOT_TIER, WORLD_BOSS_LOOT_LEVEL, WORLD_BOSS_RELIC_QUALITY,
+  mayaWorldGear, worldBossBurrowItem,
+} from "./standalone-world-boss-protocol.js";
+
+// Compatibility exports for the published bundle's Maya-specific calls.
+export { mayaWorldGear };
 
 export const ANT_NEST_STAGE = BOSSES.maya.stage;
 
@@ -108,6 +114,12 @@ export const ANT_NEST_WORLD_LAYOUT = Object.freeze({
 // (★ INT and Haste) and Safety Ring (★ Armor and damage taken) grow with the tier.
 // Participation and rank prizes also use this table. The card is last-hit only.
 export const WORLD_BOSS_BURROW_LOOT_CHANCE = BOSS_MODES.dungeon.rewards.burrowLoot;
+// Keep aliases while the published bundle still uses the former names.
+export const MAYA_WORLD_LOOT_TIER = WORLD_BOSS_LOOT_TIER;
+export const MAYA_WORLD_LOOT_LEVEL = WORLD_BOSS_LOOT_LEVEL;
+export const MAYA_RELIC_QUALITY = WORLD_BOSS_RELIC_QUALITY;
+export const mayaBurrowItem = (chance = WORLD_BOSS_BURROW_LOOT_CHANCE, random = Math.random) =>
+  worldBossBurrowItem(BOSSES.maya, chance, random);
 
 // The queen's phases, by the share of HP she has left. In the world boss they
 // will follow the server-wide pool; in practice they follow her own HP.

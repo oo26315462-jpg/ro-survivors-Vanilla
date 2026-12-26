@@ -458,6 +458,8 @@ export async function saveWorldBossRewards(run, save) {
   }
   return commit();
 }
+// Compatibility for the published bundle's former Maya-specific API.
+export const saveMayaRewards = saveWorldBossRewards;
 
 // The gear options are shared by burrows, participation, rank and last hit.
 // List each item once and distinguish ground pickups from settlement rewards.
@@ -480,6 +482,8 @@ export function worldBossPrizesHtml(text, thumbnail = url => url, mode = "dungeo
   return `<div class="wb-prizes"><ul>${icons}</ul><dl>${rows.map(([name, detail]) =>
     `<dt>${name}</dt><dd>${detail}</dd>`).join("")}</dl></div>`;
 }
+// The published bundle still calls the earlier Maya-specific name.
+export const mayaPrizesHtml = worldBossPrizesHtml;
 
 export const noPrizes = text => text("Sin premios por ahora", "No prizes for now", "暫不發放獎品", "Sem prêmios por enquanto", "報酬は休止中");
 

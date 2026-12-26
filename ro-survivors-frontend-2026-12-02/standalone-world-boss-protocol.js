@@ -71,6 +71,9 @@ export const BOSSES = Object.freeze({
     Object.freeze({ id: 2615, weight: 3 }), // Safety Ring
   ]) }),
 });
+// Keep the Maya-specific names imported by the published game bundle.
+export const MAYA_CARD = BOSSES.maya.card;
+export const MAYA_WORLD_LOOT = BOSSES.maya.gear;
 export const bossOf = mode => BOSSES[BOSS_MODES[mode].boss];
 // A request says which boss the player's game has. Pages from before the first
 // change of boss say nothing, and they all have Maya.
@@ -97,6 +100,9 @@ export function worldBossGear(boss, random = Math.random) {
   let roll = random() * total;
   for (const item of boss.gear) if ((roll -= item.weight) < 0) return item.id;
   return boss.gear.at(-1).id;
+}
+export function mayaWorldGear(random = Math.random) {
+  return worldBossGear(BOSSES.maya, random);
 }
 // The item one burrow drops, or null.
 export function worldBossBurrowItem(boss, chance, random = Math.random) {
