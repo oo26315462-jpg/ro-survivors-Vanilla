@@ -1,6 +1,11 @@
 {
  "sprites": {
-  "thanatos": "sprites/thanatos.json"
+  "thanatos": "sprites/thanatos.json",
+  "tha_plasma": "sprites/tha/tha_plasma.json",
+  "tha_odium": "sprites/tha/tha_odium.json",
+  "tha_despero": "sprites/tha/tha_despero.json",
+  "tha_maero": "sprites/tha/tha_maero.json",
+  "tha_dolor": "sprites/tha/tha_dolor.json"
  },
  "cards": {
   "4399": {

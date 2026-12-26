@@ -74,6 +74,10 @@ export const KNIGHTS_TRAITS = {
   hall_khalitzburg: ["undead", "undead", "large"], whisper_boss: ["demon", "ghost", "small"],
   mighty_raydric: ["demihuman", "shadow", "large"], dark_illusion: ["demon", "undead", "large"],
   thanatos_memory: ["demon", "ghost", "large"],
+  tha_mimic: ["formless", "neutral", "large"], tha_plasma: ["formless", "water", "small"],
+  tha_alice: ["demihuman", "neutral", "medium"], tha_elder: ["demihuman", "neutral", "large"],
+  tha_odium: ["undead", "ghost", "large"], tha_despero: ["undead", "ghost", "large"],
+  tha_maero: ["undead", "ghost", "medium"], tha_dolor: ["undead", "ghost", "small"],
 };
 
 export const KNIGHTS_STAGE = {
