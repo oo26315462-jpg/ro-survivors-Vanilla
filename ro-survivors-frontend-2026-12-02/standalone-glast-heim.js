@@ -73,6 +73,7 @@ export const KNIGHTS_TRAITS = {
   raydric_archer: ["demon", "shadow", "medium"], alice: ["demihuman", "neutral", "medium"],
   hall_khalitzburg: ["undead", "undead", "large"], whisper_boss: ["demon", "ghost", "small"],
   mighty_raydric: ["demihuman", "shadow", "large"], dark_illusion: ["demon", "undead", "large"],
+  thanatos_memory: ["demon", "ghost", "large"],
 };
 
 export const KNIGHTS_STAGE = {
@@ -403,6 +404,13 @@ export function darkSetText(text) {
 }
 
 export function registerKnightsCards(define, { neutral, flee, dex, extra, text }) {
+  define(4399, "thanatos_memory", "weapon", [
+    extra("thanatosCard", () => text(
+      "Daño +20%. Armadura -30, Flee -6%.", "Damage +20%. Armor -30, Flee -6%.",
+      "傷害 +20%。護甲 -30、迴避 -6%。", "Dano +20%. Armadura -30, Flee -6%.",
+      "ダメージ+20%。防御-30、Flee-6%。"
+    ))(1),
+  ]);
   define(4133, "raydric", "garment", [neutral(.20)]);
   define(4187, "raydric_archer", "accessory", [
     dex(2),
@@ -453,6 +461,11 @@ export function registerKnightsCards(define, { neutral, flee, dex, extra, text }
 // Read the character’s allocation before equipment, talents and buffs.
 export function applyKnightsCardStats(stats, base) {
   const ext = stats.ext, copies = ext.giantWhisper;
+  if (ext.thanatosCard) {
+    stats.damageMult += .20 * ext.thanatosCard;
+    stats.armor -= 30 * ext.thanatosCard;
+    stats.flee -= .06 * ext.thanatosCard;
+  }
   if (ext.counterStunChance && base.dex >= PRISON_STUN.dex) ext.counterStunChance *= PRISON_STUN.dexFactor;
   if (copies) {
     if (base.str >= GIANT_WHISPER.threshold) stats.atk += copies * GIANT_WHISPER.atk;

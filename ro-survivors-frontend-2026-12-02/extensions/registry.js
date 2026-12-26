@@ -179,13 +179,19 @@ export function createRegistry(modules, report = console.error) {
     },
     soloStage(id, stage) {
       const extra = additions.get(id);
-      if (!extra) return stage;
+      // MOD bosses join the stage's own list, ordered by arrival time.
+      const bosses = list.flatMap(mod => mod.soloBosses ?? []).filter(boss => boss.stage === id);
+      if (!extra && !bosses.length) return stage;
       const waves = stage.waves.slice();
-      for (const { wave, monster } of extra) {
+      for (const { wave, monster } of extra ?? []) {
         if (!waves[wave]) throw Error(`Unknown wave: ${id}/${wave}`);
         waves[wave] = { ...waves[wave], pool: [...waves[wave].pool, monster] };
       }
-      return { ...stage, waves };
+      if (!bosses.length) return { ...stage, waves };
+      const replaced = new Set(bosses.map(boss => boss.replace));
+      const kept = (stage.bosses ?? []).filter(boss => !replaced.has(boss.id));
+      const merged = [...kept, ...bosses.map(({ t, id }) => ({ t, id }))].sort((a, b) => a.t - b.t);
+      return { ...stage, waves, bosses: merged };
     },
     mount(name, data) {
       const cleanups = [];
